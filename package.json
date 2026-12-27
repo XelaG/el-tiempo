@@ -1,0 +1,24 @@
+{
+  "name": "el-tiempo",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Temperatura y previsión del tiempo para cualquier lugar, buscándolo o seleccionándolo en el mapa.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/outfit": "^6.0.0",
+    "leaflet": "^1.9.4"
+  },
+  "devDependencies": {
+    "@types/leaflet": "^1.9.23",
+    "typescript": "~7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}
