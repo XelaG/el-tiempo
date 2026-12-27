@@ -16,7 +16,7 @@ Aplicación web ligera para consultar la temperatura actual, la previsión por h
 - **Unidades**: cambio instantáneo entre grados Celsius (°C) y Fahrenheit (°F), sin volver a pedir datos.
 - **Enlace compartible**: la ubicación queda reflejada en la URL.
 - **Instalable como app (PWA)**: se puede instalar en Android desde Chrome con el botón «Instalar» o el menú del navegador, y también en iPhone/iPad desde Safari. Se abre a pantalla completa, con su icono propio y arranque sin conexión de la interfaz.
-- **Diseño oscuro y adaptable**: panel flotante en escritorio y disposición apilada (mapa arriba, panel deslizable debajo) en móvil.
+- **Diseño oscuro y adaptable**: panel flotante y mapa azul oscuro en escritorio; en móvil el mapa ocupa casi toda la pantalla con teselas en gris carbón, la barra superior flota sobre él y la previsión queda en una hoja inferior que se desplaza por dentro.
 - **Accesible**: etiquetas ARIA, búsqueda tipo *combobox*, foco visible, mensajes de estado y respeto por `prefers-reduced-motion`.
 - **Sin dependencias de pago**: no requiere claves ni registro en ningún servicio.
 
