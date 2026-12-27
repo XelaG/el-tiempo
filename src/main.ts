@@ -6,6 +6,7 @@ import { reverseGeocode } from './api/geocoding';
 import { fetchForecast } from './api/openMeteo';
 import { formatCoords, formatTemp } from './lib/format';
 import { DEFAULT_PLACE, normalizeCoords, samePlace, shortPlaceName, toPlace } from './lib/places';
+import { registerServiceWorker, setupInstallButton } from './lib/pwa';
 import {
   loadFavorites,
   loadLastPlace,
@@ -38,6 +39,7 @@ const panel = mustGet<HTMLElement>('panel');
 const mapElement = mustGet<HTMLElement>('map');
 const toastHost = mustGet<HTMLElement>('toasts');
 const unitButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.unit-toggle__btn'));
+const installButton = mustGet<HTMLButtonElement>('install-btn');
 
 const MAX_FAVORITES = 12;
 const REVERSE_DELAY_MS = 350;
@@ -390,5 +392,10 @@ panel.addEventListener('click', (event) => {
 /*  Arranque                                                                  */
 /* -------------------------------------------------------------------------- */
 
+setupInstallButton(installButton, () => {
+  toast('El Tiempo se ha instalado en tu dispositivo');
+});
+
 syncUnitButtons();
 beginSelection(state.place, { persist: false });
+registerServiceWorker();

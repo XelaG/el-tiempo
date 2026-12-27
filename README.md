@@ -15,6 +15,7 @@ Aplicación web ligera para consultar la temperatura actual, la previsión por h
 - **Favoritos**: guarda hasta 12 lugares para volver a ellos con un clic.
 - **Unidades**: cambio instantáneo entre grados Celsius (°C) y Fahrenheit (°F), sin volver a pedir datos.
 - **Enlace compartible**: la ubicación queda reflejada en la URL.
+- **Instalable como app (PWA)**: se puede instalar en Android desde Chrome con el botón «Instalar» o el menú del navegador, y también en iPhone/iPad desde Safari. Se abre a pantalla completa, con su icono propio y arranque sin conexión de la interfaz.
 - **Diseño oscuro y adaptable**: panel flotante en escritorio y disposición apilada (mapa arriba, panel deslizable debajo) en móvil.
 - **Accesible**: etiquetas ARIA, búsqueda tipo *combobox*, foco visible, mensajes de estado y respeto por `prefers-reduced-motion`.
 - **Sin dependencias de pago**: no requiere claves ni registro en ningún servicio.
@@ -26,8 +27,9 @@ Aplicación web ligera para consultar la temperatura actual, la previsión por h
 - [Leaflet 1.9](https://leafletjs.com/) para el mapa interactivo.
 - [Vitest 5](https://vitest.dev/) para las pruebas unitarias.
 - Tipografía [Outfit](https://fonts.google.com/specimen/Outfit) empaquetada con `@fontsource-variable/outfit`.
+- PWA sin dependencias externas: manifiesto web, service worker propio y [Sharp](https://sharp.pixelplumbing.com/) solo para generar los iconos.
 
-Los iconos del tiempo y de la interfaz son SVG propios, dibujados en línea y animados con CSS.
+Los iconos del tiempo y de la interfaz son SVG propios, dibujados en línea y animados con CSS. Los iconos de la app se generan con `npm run icons` a partir de un SVG.
 
 ## Datos y servicios
 
@@ -62,6 +64,23 @@ El servidor de desarrollo queda en <http://localhost:5173>.
 | `npm run preview` | Sirve el contenido de `dist/` en <http://localhost:4173>. |
 | `npm test` | Ejecuta las pruebas unitarias con Vitest. |
 | `npm run typecheck` | Comprueba los tipos con TypeScript. |
+| `npm run icons` | Regenera los iconos PNG de la app en `public/icons/`. |
+
+## Instalar en el móvil (Android)
+
+La web es una PWA instalable, así que se puede usar como una app normal:
+
+1. Abre <https://xelag.github.io/el-tiempo/> en **Chrome para Android** (o en otro navegador basado en Chromium, como Edge o Samsung Internet).
+2. Pulsa el botón **«Instalar»** que aparece en la barra superior de la web. Si no lo ves, abre el menú **⋮** del navegador y elige **«Instalar aplicación»** o **«Añadir a pantalla de inicio»**.
+3. Confirma. El icono de **El Tiempo** aparecerá en la pantalla de inicio y en el cajón de aplicaciones, y se abrirá a pantalla completa, sin la barra del navegador.
+
+En **iPhone o iPad** (Safari): pulsa **Compartir → Añadir a pantalla de inicio**. El botón «Instalar» solo aparece en navegadores compatibles con el aviso de instalación; en el resto se usa el menú del navegador.
+
+Notas:
+
+- El service worker guarda la interfaz (HTML, estilos, scripts, fuentes e iconos) para que la app abra al instante e incluso sin conexión. La previsión, la búsqueda y el mapa sí necesitan internet; sin conexión se muestra el aviso de error con el botón de reintentar.
+- Para probar la instalación en local: `npm run build`, `npm run preview` y abre <http://localhost:4173> en Chrome (los service workers solo funcionan en HTTPS o en `localhost`; en `npm run dev` no se registra para no interferir con la recarga en caliente).
+- Si algún día cambias `public/sw.js`, súbele el número a `CACHE_NAME` (`el-tiempo-v3`, `v4`…) para que los navegadores descarten la caché anterior.
 
 ## Estructura del proyecto
 
@@ -69,7 +88,12 @@ El servidor de desarrollo queda en <http://localhost:5173>.
 el-tiempo/
 ├─ .github/workflows/deploy.yml   Flujo de trabajo de GitHub Pages
 ├─ public/
-│  └─ favicon.svg
+│  ├─ favicon.svg
+│  ├─ manifest.webmanifest        Manifiesto de la PWA
+│  ├─ sw.js                       Service worker (caché de la interfaz)
+│  └─ icons/                      Iconos PNG de la app (192, 512, maskable…)
+├─ scripts/
+│  └─ generate-icons.mjs          Genera los iconos con Sharp
 ├─ src/
 │  ├─ api/
 │  │  ├─ geocoding.ts             Búsqueda y geocodificación inversa
@@ -79,6 +103,7 @@ el-tiempo/
 │  │  ├─ html.ts                  Escape de HTML
 │  │  ├─ icons.ts                 Iconos SVG de interfaz y del tiempo
 │  │  ├─ places.ts                Utilidades de lugares y lugar por defecto
+│  │  ├─ pwa.ts                   Registro del service worker y botón Instalar
 │  │  ├─ selectors.ts             Cálculos puros (horas, sol, rangos)
 │  │  ├─ storage.ts               Persistencia en localStorage
 │  │  ├─ urlState.ts              Lectura y escritura de la URL
@@ -112,6 +137,7 @@ Si faltan o no son válidos se usa Madrid como ubicación por defecto.
 
 - Sin cuentas, cookies ni analítica.
 - Las preferencias se guardan solo en tu navegador (`localStorage`): unidad (`eltiempo:unit`), último lugar (`eltiempo:last-place`) y favoritos (`eltiempo:favorites`).
+- La caché offline de la app (service worker) se guarda también en tu dispositivo y solo contiene los archivos de la propia web.
 - Las peticiones de datos van directamente desde tu navegador a Open-Meteo, Nominatim y OpenStreetMap.
 
 ## Publicar en GitHub Pages
